@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Val_PreventStageChg_PerceptionAnalysis</fullName>
+    <active>true</active>
+    <description>Prevents changing the Stage away from Perception Analysis once it has been set. Once an Opportunity reaches Perception Analysis, further edits that change StageName are blocked.</description>
+    <errorConditionFormula>ISCHANGED(StageName) &amp;&amp; ISPICKVAL(PRIORVALUE(StageName), &quot;Perception Analysis&quot;)</errorConditionFormula>
+    <errorMessage>Changes not allowed after Perception Analysis</errorMessage>
+</ValidationRule>
