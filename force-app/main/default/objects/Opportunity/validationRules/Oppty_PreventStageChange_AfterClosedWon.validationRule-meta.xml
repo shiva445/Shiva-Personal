@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Oppty_PreventStageChange_AfterClosedWon</fullName>
+    <active>true</active>
+    <description>Prevents the Stage field from being changed on an Opportunity once it has already reached Closed Won. Fires only on updates where the stage is being changed away from a prior value of Closed Won, not on the initial transition into Closed Won.</description>
+    <errorConditionFormula>ISCHANGED(StageName) &amp;&amp; ISPICKVAL(PRIORVALUE(StageName), &quot;Closed Won&quot;)</errorConditionFormula>
+    <errorMessage>Cannot update opportunity stage after Closed Won</errorMessage>
+</ValidationRule>
