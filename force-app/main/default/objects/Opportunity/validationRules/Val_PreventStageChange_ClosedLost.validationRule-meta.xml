@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Val_PreventStageChange_ClosedLost</fullName>
+    <active>true</active>
+    <description>Prevents changing the Stage field on an Opportunity once it has already been set to Closed Lost. Fires only when Stage is changed away from a prior value of Closed Lost; does not block the initial transition into Closed Lost.</description>
+    <errorConditionFormula>ISCHANGED(StageName) &amp;&amp; ISPICKVAL(PRIORVALUE(StageName), &quot;Closed Lost&quot;)</errorConditionFormula>
+    <errorMessage>Cannot modify stage after setting to Closed Lost</errorMessage>
+</ValidationRule>
