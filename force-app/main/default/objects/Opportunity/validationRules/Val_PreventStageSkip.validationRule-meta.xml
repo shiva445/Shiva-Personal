@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Val_PreventStageSkip</fullName>
+    <active>true</active>
+    <description>Prevents Opportunity Stage from skipping ahead more than one step in the sales process. Closing (Closed Won/Lost) from any open stage is always allowed; transitions out of a closed stage are governed by other rules.</description>
+    <errorDisplayField>StageName</errorDisplayField>
+    <errorConditionFormula><![CDATA[AND(
+  ISCHANGED(StageName),
+  NOT(ISPICKVAL(StageName, "Closed Won")),
+  NOT(ISPICKVAL(StageName, "Closed Lost")),
+  NOT(ISPICKVAL(PRIORVALUE(StageName), "Closed Won")),
+  NOT(ISPICKVAL(PRIORVALUE(StageName), "Closed Lost")),
+  (
+    CASE(StageName,
+      "Prospecting",1,
+      "Qualification",2,
+      "Needs Analysis",3,
+      "Value Proposition",4,
+      "Id. Decision Makers",5,
+      "Perception Analysis",6,
+      "Proposal/Price Quote",7,
+      "Negotiation/Review",8,
+      0)
+    -
+    CASE(PRIORVALUE(StageName),
+      "Prospecting",1,
+      "Qualification",2,
+      "Needs Analysis",3,
+      "Value Proposition",4,
+      "Id. Decision Makers",5,
+      "Perception Analysis",6,
+      "Proposal/Price Quote",7,
+      "Negotiation/Review",8,
+      0)
+  ) > 1
+)]]></errorConditionFormula>
+    <errorMessage>Opportunity stage cannot skip ahead — please progress through each stage in order.</errorMessage>
+</ValidationRule>
